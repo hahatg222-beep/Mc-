@@ -1,0 +1,35 @@
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="ic_launcher_background">#0b1026</color>
+          </resources>
+          EOF
+
+          for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+            mkdir -p "android/app/src/main/res/$dir"
+            cp -f "$SRC_ICON" "android/app/src/main/res/$dir/ic_launcher.png"
+            cp -f "$SRC_ICON" "android/app/src/main/res/$dir/ic_launcher_round.png"
+            cp -f "$SRC_ICON" "android/app/src/main/res/$dir/ic_launcher_foreground.png"
+          done
+cd ~/mc_chibi
+python3 - << 'EOF'
+p = ".github/workflows/build-android.yml"
+with open(p, "r", encoding="utf-8") as f:
+    src = f.read()
+
+marker = "Lock full-bleed Android launcher icons"
+if marker in src:
+    print("ALREADY_PATCHED")
+else:
+    step = """      - name: Lock full-bleed Android launcher icons (no white border)
+        run: |
+          set -e
+          SRC_ICON="public/icons/icon-512.png"
+          test -f "$SRC_ICON"
+          rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml \\
+                android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+          mkdir -p android/app/src/main/res/values
+          cat << 'EOF' > android/app/src/main/res/values/ic_launcher_background.xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#0b1026</color>
+</resources>

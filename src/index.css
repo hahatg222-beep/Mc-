@@ -1,0 +1,342 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: "Be Vietnam Pro", system-ui, sans-serif;
+    background-color: #1a1816;
+    touch-action: none;
+    overscroll-behavior: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-display {
+  font-family: "Chakra Petch", "Be Vietnam Pro", sans-serif;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Authentic classic Minecraft Java/Bedrock beveled flat UI panels & buttons */
+.mc-panel {
+  background-color: #c6c6c6;
+  border-top: 3px solid #ffffff;
+  border-left: 3px solid #ffffff;
+  border-right: 3px solid #555555;
+  border-bottom: 3px solid #555555;
+  box-shadow: 0 0 0 2px #111111, 0 12px 32px rgba(0, 0, 0, 0.58);
+  color: #1e1e1e;
+}
+
+.mc-panel-dark {
+  background-color: rgba(24, 24, 24, 0.88);
+  border-top: 2px solid #585858;
+  border-left: 2px solid #585858;
+  border-right: 2px solid #101010;
+  border-bottom: 2px solid #101010;
+  box-shadow: 0 0 0 2px #000000;
+  color: #f4f4f4;
+}
+
+.mc-slot {
+  background-color: #8b8b8b;
+  border-top: 2px solid #373737;
+  border-left: 2px solid #373737;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+}
+
+.mc-slot-active {
+  background-color: #a8a8a8;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px #1e1e1e, inset 0 0 0 1px #ffd43b;
+}
+
+.mc-btn {
+  background-color: #727272;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #2b2b2b;
+  border-top: 3px solid #a9a9a9;
+  border-left: 3px solid #a9a9a9;
+  border-right: 3px solid #484848;
+  border-bottom: 4px solid #3b3b3b;
+  box-shadow: 0 0 0 2px #111111;
+  transition: transform 80ms ease, background-color 100ms ease;
+}
+
+.mc-btn:hover:not(:disabled) {
+  background-color: #838383;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+.mc-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  border-top-color: #484848;
+  border-left-color: #484848;
+  border-right-color: #a9a9a9;
+  border-bottom-color: #a9a9a9;
+}
+
+.mc-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.mc-btn-green {
+  background-color: #3c8527;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #1b3f10;
+  border-top: 3px solid #6cc349;
+  border-left: 3px solid #6cc349;
+  border-right: 3px solid #265618;
+  border-bottom: 4px solid #1d4612;
+  box-shadow: 0 0 0 2px #111111;
+  transition: transform 80ms ease, background-color 100ms ease;
+}
+
+.mc-btn-green:hover:not(:disabled) {
+  background-color: #499d31;
+  box-shadow: 0 0 0 2px #e5ffe0;
+}
+
+.mc-btn-green:active:not(:disabled) {
+  transform: translateY(1px);
+  border-top-color: #265618;
+  border-left-color: #265618;
+  border-right-color: #6cc349;
+  border-bottom-color: #6cc349;
+}
+
+.mc-btn-amber {
+  background-color: #a66c1a;
+  color: #fff8e7;
+  text-shadow: 2px 2px 0 #3f2706;
+  border-top: 3px solid #e0a643;
+  border-left: 3px solid #e0a643;
+  border-right: 3px solid #68410c;
+  border-bottom: 4px solid #4e3007;
+  box-shadow: 0 0 0 2px #111111;
+  transition: transform 80ms ease, background-color 100ms ease;
+}
+
+.mc-btn-amber:hover:not(:disabled) {
+  background-color: #ba7c22;
+  box-shadow: 0 0 0 2px #fff2c2;
+}
+
+/* Bedrock MCPE signature flat beveled buttons (matching user screenshots) */
+.mc-btn-pe {
+  background-color: #d0d0d0;
+  color: #1e1e1e;
+  border-top: 3px solid #f4f4f4;
+  border-left: 3px solid #f4f4f4;
+  border-right: 3px solid #7f7f7f;
+  border-bottom: 4px solid #696969;
+  box-shadow: 0 0 0 2px #111111;
+  transition: transform 70ms ease, background-color 90ms ease;
+}
+
+.mc-btn-pe:hover:not(:disabled) {
+  background-color: #e4e4e4;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+.mc-btn-pe:active:not(:disabled) {
+  transform: translateY(1px);
+  border-top-color: #7f7f7f;
+  border-left-color: #7f7f7f;
+  border-right-color: #f4f4f4;
+  border-bottom-color: #f4f4f4;
+}
+
+.mc-btn-pe:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mc-btn-pe-green {
+  position: relative;
+  background-color: #3c8527;
+  color: #ffffff;
+  text-shadow: 1px 2px 0 #1b3f10;
+  border-top: 3px solid #6cc349;
+  border-left: 3px solid #6cc349;
+  border-right: 3px solid #265618;
+  border-bottom: 4px solid #1d4612;
+  box-shadow: 0 0 0 2px #111111;
+  transition: transform 70ms ease, background-color 90ms ease;
+}
+
+.mc-btn-pe-green:hover:not(:disabled) {
+  background-color: #489d30;
+  box-shadow: 0 0 0 2px #e5ffe0;
+}
+
+.mc-btn-pe-green:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.mc-btn-pe-purple {
+  background-color: #6b47c8;
+  color: #ffffff;
+  text-shadow: 1px 2px 0 #2e1964;
+  border-top: 3px solid #9d7af5;
+  border-left: 3px solid #9d7af5;
+  border-right: 3px solid #45288e;
+  border-bottom: 4px solid #351d72;
+  box-shadow: 0 0 0 2px #111111;
+  transition: transform 70ms ease, background-color 90ms ease;
+}
+
+.mc-btn-pe-purple:hover:not(:disabled) {
+  background-color: #7c58d8;
+  box-shadow: 0 0 0 2px #efe8ff;
+}
+
+.mc-btn-pe-purple:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.mc-tab-pe {
+  background-color: #7c7c7c;
+  color: #f0f0f0;
+  border-top: 2px solid #a6a6a6;
+  border-left: 2px solid #a6a6a6;
+  border-right: 2px solid #4a4a4a;
+  border-bottom: 2px solid #111111;
+  text-shadow: 1px 1px 0 #222222;
+}
+
+.mc-tab-pe-active {
+  background-color: #3c8527;
+  color: #ffffff;
+  border-top: 3px solid #72cf4d;
+  border-left: 3px solid #72cf4d;
+  border-right: 3px solid #235015;
+  border-bottom: 0;
+  text-shadow: 1px 1px 0 #1b3f10;
+}
+
+@keyframes mcSplashPulse {
+  0%, 100% {
+    transform: rotate(-14deg) scale(1);
+  }
+  50% {
+    transform: rotate(-14deg) scale(1.07);
+  }
+}
+
+.mc-splash {
+  animation: mcSplashPulse 1.15s ease-in-out infinite;
+  text-shadow: 2px 2px 0 #3f3f00;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-splash {
+    animation: none;
+    transform: rotate(-14deg);
+  }
+}
+
+.hud-text-shadow {
+  text-shadow: 2px 2px 0 #1b1713, -1px -1px 0 #1b1713, 1px -1px 0 #1b1713, -1px 1px 0 #1b1713;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-safe-pad {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+}
+
+/* Auto touch controls: visible on phones (portrait AND landscape!) and tablets, hidden only on large desktop mouse screens */
+.touch-controls-auto {
+  display: flex;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) and (min-height: 540px) {
+  .touch-controls-auto {
+    display: none;
+  }
+}
+
+/* Landscape phone optimization (short height <= 520px) */
+@media (max-height: 520px) and (orientation: landscape) {
+  .landscape-hide {
+    display: none !important;
+  }
+  .landscape-compact-slot {
+    width: 2.05rem !important;
+    height: 2.05rem !important;
+  }
+  .landscape-compact-bar {
+    gap: 0.16rem !important;
+    padding: 0.18rem !important;
+  }
+  .landscape-compact-util {
+    width: 2.15rem !important;
+    height: 2.15rem !important;
+  }
+  .landscape-compact-mini {
+    width: 92px !important;
+    height: 50px !important;
+  }
+  .landscape-side-controls:not([data-custom-pos='true']) {
+    position: fixed;
+    left: max(0.45rem, env(safe-area-inset-left));
+    right: max(0.45rem, env(safe-area-inset-right));
+    bottom: max(0.4rem, env(safe-area-inset-bottom));
+    width: auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    pointer-events: none;
+  }
+  .landscape-side-controls:not([data-custom-pos='true']) button {
+    max-width: 2.65rem;
+    max-height: 2.65rem;
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+  }
+  .landscape-title-wrap {
+    padding-top: max(0.5rem, env(safe-area-inset-top)) !important;
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom)) !important;
+    gap: 0.5rem !important;
+  }
+  .landscape-title-svg {
+    width: 260px !important;
+  }
+  .landscape-title-stack {
+    gap: 0.45rem !important;
+    margin-top: 0 !important;
+  }
+  .landscape-title-cta {
+    flex-direction: row !important;
+    width: auto !important;
+    padding: 0 !important;
+  }
+  .landscape-title-btn {
+    padding-top: 0.45rem !important;
+    padding-bottom: 0.45rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    font-size: 0.9rem !important;
+    width: auto !important;
+  }
+}
